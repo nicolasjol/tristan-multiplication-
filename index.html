@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Tristan's Multiplication Adventure 🚀</title>
+<title>Multiplication Adventure 🚀</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; padding: 0; }
@@ -240,8 +240,8 @@
   <section id="screen-home" class="screen active">
     <div class="hero">
       <button id="sound-btn" class="icon-btn" aria-label="Toggle sound">🔊</button>
-      <h1>🚀 Tristan's Multiplication Adventure</h1>
-      <p>Week of Oct 26 – 29, 2026 · Third Grade ✏️</p>
+      <h1>🚀 Multiplication Adventure</h1>
+      <p>Week of Dec 7 – 10, 2026 · Third Grade ✏️</p>
     </div>
 
     <div class="card">
@@ -281,7 +281,7 @@
       <p>
         Progress is saved <b>in this browser only</b> (nothing is sent anywhere, no login).
         Only <b>active practice time</b> counts — the timer pauses automatically if the tab is hidden
-        or if Tristan taps ⏸️. The optional 95-problem challenge is extra and doesn't count toward the 30 minutes. The Arrays &amp; Number Lines practice is extra too — it teaches what the facts mean.
+        or if you tap ⏸️. The optional 95-problem challenge is extra and doesn't count toward the 30 minutes. The Arrays &amp; Number Lines practice is extra too — it teaches what the facts mean.
       </p>
     </details>
     <button class="reset-link" id="reset-btn">Reset all progress for this week</button>
@@ -333,7 +333,7 @@
   <section id="screen-results" class="screen">
     <div class="results-hero">
       <div id="res-stars"></div>
-      <h2 id="res-title">Great job, Tristan! 🎉</h2>
+      <h2 id="res-title">Great job! 🎉</h2>
     </div>
     <div class="card">
       <div class="stats-grid">
@@ -391,7 +391,7 @@
 <script>
 'use strict';
 /* ============================================================
-   Tristan's Multiplication Adventure — single-file game
+   Multiplication Adventure — single-file game
    v2: hardened tap handling for iPad + visible error reporting
    ============================================================ */
 
@@ -429,56 +429,56 @@ function onTap(el, fn) {
   });
 }
 
-/* Week of Oct 26–29, 2026 · vanilla JS, localStorage only */
+/* Week of Dec 7–10, 2026 — hard-fact fluency (x6-x9) + unknown-factor bridge · vanilla JS, localStorage only */
 
-const WEEK_ID = '2026-10-26';
+const WEEK_ID = '2026-12-07';
 const SCHOOL_GOAL_MIN = 30;
 const DAY_GOAL_SEC = 8 * 60;
 
 const DAYS = [
-  { key: 'monday', name: 'Monday', date: 'Oct 26', emoji: '🚀', facts: [0, 1, 2],
+  { key: 'monday', name: 'Monday', date: 'Dec 7', emoji: '🚀', facts: [6, 7],
     phases: [
-      { type: 'warmup', label: 'Warm-Up', emoji: '🔥', secs: 120, facts: [0, 1, 2], retry: true, hint: true,
-        desc: '2 minutes · easy problems in order — watch for the patterns!',
-        tip: '💡 Tip: anything × 0 is 0, and anything × 1 stays the same!' },
-      { type: 'quiz', label: 'Quiz Time', emoji: '🧠', secs: 240, facts: [0, 1, 2], retry: true,
-        desc: '4 minutes · mixed-up ×0, ×1 and ×2 questions.',
+      { type: 'warmup', label: 'Warm-Up', emoji: '🔥', secs: 120, facts: [6, 7], retry: true, hint: true,
+        desc: '2 minutes · ×6 and ×7 in order — say each answer out loud!',
+        tip: '💡 Tip: 6×7 = 42. For 7s, build from 5s: 7×6 = 5×6 + 2×6!' },
+      { type: 'quiz', label: 'Quiz Time', emoji: '🧠', secs: 240, facts: [6, 7], retry: true,
+        desc: '4 minutes · mixed-up ×6 and ×7 questions.',
         tip: '💡 Miss one? It will come back so you can conquer it!' },
-      { type: 'speed', label: 'Speed Challenge', emoji: '⚡', secs: 120, facts: [0, 1, 2], retry: false,
+      { type: 'speed', label: 'Speed Challenge', emoji: '⚡', secs: 120, facts: [6, 7], retry: false,
         desc: '2 minutes · how many can you answer? Go go go!',
         tip: '💡 Tip: fast fingers — the clock is ticking!' },
     ] },
-  { key: 'tuesday', name: 'Tuesday', date: 'Oct 27', emoji: '🦖', facts: [3, 4],
+  { key: 'tuesday', name: 'Tuesday', date: 'Dec 8', emoji: '🦖', facts: [8, 9],
     phases: [
-      { type: 'warmup', label: 'Warm-Up', emoji: '🔥', secs: 120, facts: [3, 4], retry: true, hint: true,
-        desc: '2 minutes · easy ×3 and ×4 problems in order.',
-        tip: '💡 Tip: ×4 is just double-double!' },
-      { type: 'quiz', label: 'Quiz Time', emoji: '🧠', secs: 240, facts: [3, 4], retry: true,
-        desc: '4 minutes · mixed-up ×3 and ×4 questions.',
+      { type: 'warmup', label: 'Warm-Up', emoji: '🔥', secs: 120, facts: [8, 9], retry: true, hint: true,
+        desc: '2 minutes · ×8 and ×9 in order — watch the 9s pattern!',
+        tip: '💡 Tip: for 9s, do ×10 then take one away: 9×7 = 70 − 7 = 63!' },
+      { type: 'quiz', label: 'Quiz Time', emoji: '🧠', secs: 240, facts: [8, 9], retry: true,
+        desc: '4 minutes · mixed-up ×8 and ×9 questions.',
         tip: '💡 Miss one? It will come back so you can conquer it!' },
-      { type: 'speed', label: 'Speed Challenge', emoji: '⚡', secs: 120, facts: [3, 4], retry: false,
+      { type: 'speed', label: 'Speed Challenge', emoji: '⚡', secs: 120, facts: [8, 9], retry: false,
         desc: '2 minutes · how many can you answer? Go go go!',
         tip: '💡 Tip: fast fingers — the clock is ticking!' },
     ] },
-  { key: 'wednesday', name: 'Wednesday', date: 'Oct 28', emoji: '🦄', facts: [5, 6],
+  { key: 'wednesday', name: 'Wednesday', date: 'Dec 9', emoji: '🦄', facts: [6, 7, 8, 9],
     phases: [
-      { type: 'warmup', label: 'Warm-Up', emoji: '🔥', secs: 120, facts: [5, 6], retry: true, hint: true,
-        desc: '2 minutes · easy ×5 and ×6 problems in order.',
-        tip: '💡 Tip: for 6s, think "5 groups, then one more"!' },
-      { type: 'quiz', label: 'Quiz Time', emoji: '🧠', secs: 240, facts: [5, 6], retry: true,
-        desc: '4 minutes · mixed-up ×5 and ×6 questions.',
+      { type: 'warmup', label: 'Warm-Up', emoji: '🔥', secs: 120, facts: [6, 7, 8, 9], retry: true, hint: true,
+        desc: '2 minutes · the hard ones in order: ×6, ×7, ×8, ×9.',
+        tip: '💡 Tip: every hard fact has a helper — 8×7 = 8×5 + 8×2!' },
+      { type: 'quiz', label: 'Quiz Time', emoji: '🧠', secs: 240, facts: [6, 7, 8, 9], retry: true,
+        desc: '4 minutes · mixed-up hard facts. Missed ones come back!',
         tip: '💡 Miss one? It will come back so you can conquer it!' },
-      { type: 'speed', label: 'Speed Challenge', emoji: '⚡', secs: 120, facts: [5, 6], retry: false,
+      { type: 'speed', label: 'Speed Challenge', emoji: '⚡', secs: 120, facts: [6, 7, 8, 9], retry: false,
         desc: '2 minutes · how many can you answer? Go go go!',
         tip: '💡 Tip: fast fingers — the clock is ticking!' },
     ] },
-  { key: 'thursday', name: 'Thursday', date: 'Oct 29', emoji: '🏆', facts: [7, 8, 9, 10],
+  { key: 'thursday', name: 'Thursday', date: 'Dec 10', emoji: '🏆', facts: [3, 4, 6, 7, 8, 9],
     phases: [
-      { type: 'warmup', label: 'Warm-Up', emoji: '🔥', secs: 120, facts: [7, 8, 9, 10], retry: true, hint: true,
-        desc: '2 minutes · easy ×7, ×8, ×9 and ×10 problems in order.',
-        tip: '💡 Tip: for 9s, do ×10 then take one away!' },
-      { type: 'quiz', label: 'Quiz Time', emoji: '🧠', secs: 240, facts: [7, 8, 9, 10], retry: true,
-        desc: '4 minutes · mixed-up ×7, ×8, ×9 and ×10 questions.',
+      { type: 'warmup', label: 'Warm-Up', emoji: '🔥', secs: 120, facts: [3, 4, 6, 7, 8, 9], retry: true, hint: true,
+        desc: '2 minutes · review round in order before the big mix!',
+        tip: '💡 Tip: think backwards too — 56 ÷ 8 asks: 8 × ? = 56!' },
+      { type: 'quiz', label: 'Quiz Time', emoji: '🧠', secs: 240, facts: [3, 4, 6, 7, 8, 9], retry: true,
+        desc: '4 minutes · mixed-up review questions.',
         tip: '💡 Miss one? It will come back so you can conquer it!' },
       { type: 'mixed', label: 'Mixed Facts Challenge', emoji: '🌈', secs: 300, facts: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], retry: false,
         desc: '5 minutes · EVERYTHING, all mixed up!',
@@ -496,7 +496,7 @@ const BONUS = { type: 'bonus', label: '95-Problem Challenge', emoji: '⚡', secs
    jumps on a number line, and finding a missing factor. */
 const ARRAYS_PHASE = { type: 'arrays', label: 'Arrays & Number Lines', emoji: '🔢', secs: 300,
   facts: [], retry: true, hint: true,
-  desc: '5 minutes · see what multiplication really means — rows, jumps, and missing factors!',
+  desc: '5 minutes · rows, jumps, and missing factors — the missing-factor game is division in disguise: 42 ÷ 7 asks 7 × ? = 42!',
   tip: '💡 Tip: count the rows, then count each row!' };
 
 function randInt(lo, hi) { return lo + ((Math.random() * (hi - lo + 1)) | 0); }
@@ -583,7 +583,7 @@ const PRAISE = ['🎉 Awesome!', '⭐ Superstar!', '🚀 Amazing!', '💪 You go
   '🎊 Way to go!', '👏 Brilliant!', '🦄 Magical!', '🌟 Stellar!', '🍕 Pizza-tastic!', '🎈 Wonderful!'];
 
 /* ---------------- Storage ---------------- */
-const LS_KEY = 'tristan-mult-v1';
+const LS_KEY = 'mult-dec7-v1';
 function freshData() {
   const days = {};
   DAYS.forEach(d => { days[d.key] = { sec: 0, sessions: 0 }; });
@@ -1123,20 +1123,20 @@ function renderResults(won) {
   $('res-stars').innerHTML = [0, 1, 2].map(i => '<span>' + (i < stars ? '⭐' : '☆') + '</span>').join('');
   if (S.mode === 'bonus') {
     const didIt = won || st.correct >= BONUS.goal;
-    $('res-title').textContent = didIt ? '🏆 YOU DID IT, TRISTAN!!' : 'Great effort, Tristan! 💪';
+    $('res-title').textContent = didIt ? '🏆 YOU DID IT!!' : 'Great effort! 💪';
     if (didIt) { sfx.win(); confetti(220); }
     else if (acc >= 70) { sfx.fanfare(); confetti(120); }
     $('res-minutes').innerHTML = 'You answered <b>' + st.correct + ' / ' + BONUS.goal + '</b> correctly' +
       (didIt ? ' — just like the school test! 🏆' : '! Keep practicing — you\'ll get there! 💪');
     $('res-week').innerHTML = '🌟 Personal best: <b>' + data.bonus.best + ' / 95</b>';
   } else if (S.mode === 'arrays') {
-    $('res-title').textContent = acc >= 85 ? 'Arrays ace! 🔢🎉' : acc >= 65 ? 'Great array work! 💪' : 'Good practice, Tristan! 🌱';
+    $('res-title').textContent = acc >= 85 ? 'Arrays ace! 🔢🎉' : acc >= 65 ? 'Great array work! 💪' : 'Good practice! 🌱';
     if (acc >= 70) { sfx.fanfare(); confetti(150); }
     $('res-minutes').innerHTML = 'You answered <b>' + st.correct + '</b> array &amp; number-line questions correctly!';
     $('res-week').innerHTML = '🌟 Personal best: <b>' + data.arrays.best + '</b> correct';
   } else {
-    $('res-title').textContent = acc >= 85 ? 'Amazing work, Tristan! 🎉'
-      : acc >= 65 ? 'Great job, Tristan! 💪' : 'Good practice, Tristan! 🌱';
+    $('res-title').textContent = acc >= 85 ? 'Amazing work! 🎉'
+      : acc >= 65 ? 'Great job! 💪' : 'Good practice! 🌱';
     if (acc >= 70) { sfx.fanfare(); confetti(150); }
     $('res-minutes').innerHTML = 'You practiced <b>' + fmtMin(S.activeSec) + '</b> today! ' +
       (S.activeSec >= DAY_GOAL_SEC - 1 ? 'That\'s the full 8 minutes! 🎉' : 'Every minute counts! 💪');
